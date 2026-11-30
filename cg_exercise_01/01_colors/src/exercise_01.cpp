@@ -6,7 +6,7 @@
 #include <cglib/core/glmstream.h>
 
 #include <cglib/core/assert.h>
-#include <iostream>
+// #include <iostream>
 
 /*
  * Draw the given vertices directly as GL_TRIANGLES.
@@ -64,9 +64,10 @@ void generate_grid(std::uint32_t N, std::vector<glm::vec3> *vertices,
   cg_assert(indices);
   vertices->clear();
   indices->clear();
-  /*
-  for (unsigned long int i = 0; i < N; i++) {
-    for (unsigned long int j = 0; j < N; j++) {
+
+  // Generate all grid points. (row j and col i)
+  for (unsigned long int j = 0; j < N + 1; j++) {
+    for (unsigned long int i = 0; i < N + 1; i++) {
       double x_location = (double)i / (double)N;
       double y_location = (double)j / (double)N;
       glm::vec3 vertex = glm::vec3(x_location, y_location, 0.0);
@@ -76,15 +77,20 @@ void generate_grid(std::uint32_t N, std::vector<glm::vec3> *vertices,
 
   // Indices are of type uvec3 so each one stands for a whole triplet /
   // dreiangle
-  for (unsigned int i = 0; i < N; i++) {
-    for (unsigned int j = 0; j < N; j++) {
-      glm::uvec3 lower(i, i + 1, N + i + 1);
-      glm::uvec3 upper(N + i + 1, N + i + 2, i + 1);
-      indices->push_back(lower);
-      indices->push_back(upper);
+
+  // Generate the indices to sort the grid points into triangles
+  for (unsigned int j = 0; j < N; j++) {
+    for (unsigned int i = 0; i < N; i++) {
+      int one_up = N + 1;
+      int one_right = 1;
+      int base = one_up * j + one_right * i;
+      glm::uvec3 lower_triangle(base, base + one_right, base + one_up);
+      glm::uvec3 upper_triangle(base + one_up, base + one_right,
+                                base + one_up + one_right);
+      indices->push_back(lower_triangle);
+      indices->push_back(upper_triangle);
     }
   }
-  */
 }
 
 /*
@@ -99,7 +105,6 @@ void draw_indexed_triangles(std::vector<glm::vec3> const &vertices,
                             std::vector<glm::uvec3> const &indices) {
   cg_assert(vertices.size() == colors.size());
 
-  /*
   glEnableClientState(GL_VERTEX_ARRAY);
   glEnableClientState(GL_COLOR_ARRAY);
 
@@ -112,7 +117,6 @@ void draw_indexed_triangles(std::vector<glm::vec3> const &vertices,
 
   glEnableClientState(GL_VERTEX_ARRAY);
   glEnableClientState(GL_COLOR_ARRAY);
-  */
 }
 
 /*

@@ -18,6 +18,10 @@ SCENES="<no scenes no reference imgs>"
 #cd ${BASE_PATH}/cg_exercise_04/04_textures
 #SCENES="box, spheres"
 
+# Todos ( prio 1 2 )
+TODO1="finish Ex01 (trapezoidal heat scale)"
+TODO2="continue Ex02"
+
 # Terminal Colors
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -56,8 +60,8 @@ echo -e " | ${NC}Last Commit:${NC}"
 echo -e " | ${GREEN}$(git log -n 1 --decorate=no | tail -n 1)${NC}"
 echo " | "
 echo -e " | ${NC}Next TODOs${NC}"
-echo -e " | ${ORANGE}. . . continue ex02 ${NC}"
-echo -e " | ${RED}. . . fix generate grid in ex01${NC}"
+echo -e " | ${ORANGE}. . . ${TODO1}${NC}"
+echo -e " | ${RED}. . . ${TODO2}${NC}"
 echo " | "
 echo " +---------------------------------------------------------"
 
