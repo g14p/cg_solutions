@@ -145,8 +145,18 @@ void draw_indexed_triangles(std::vector<glm::vec3> const &vertices,
 void generate_strip(std::uint32_t N, std::vector<glm::vec3> *vertices) {
   cg_assert(N >= 1);
   cg_assert(vertices);
-
   vertices->clear();
+
+  for (int i = 0; i < N + 1; i++) {
+
+    glm::vec3 uppr_vtx = glm::vec3((float)i / N, 1.0, 0.0);
+    std::cout << "upper: " << uppr_vtx << std::endl;
+    vertices->push_back(uppr_vtx);
+
+    glm::vec3 lowr_vtx = glm::vec3((float)i / N, 0.0, 0.0);
+    std::cout << "lower: " << uppr_vtx << std::endl;
+    vertices->push_back(lowr_vtx);
+  }
 }
 
 /*
@@ -156,6 +166,16 @@ void generate_strip(std::uint32_t N, std::vector<glm::vec3> *vertices) {
 void draw_triangle_strip(std::vector<glm::vec3> const &vertices,
                          std::vector<glm::vec3> const &colors) {
   cg_assert(vertices.size() == colors.size());
+
+  glBegin(GL_TRIANGLE_STRIP);
+
+  for (int i = 0; i < vertices.size(); i++) {
+    glm::vec3 clr = colors[i];
+    glm::vec3 vtx = vertices[i];
+    glColor3fv(&clr[0]);
+    glVertex3fv(&vtx[0]);
+  }
+  glEnd();
 }
 
 /*
@@ -172,7 +192,12 @@ float integrate_trapezoidal_student(std::vector<float> const &x,
   cg_assert(x.size() == y.size());
   cg_assert(x.size() > 1);
 
-  return 0.f;
+  double area = 0;
+  for (int i = 0; i < x.size(); i++) {
+    area += (x[i + 1] - x[i]) / 2 * (y[i] + y[i + 1]);
+  }
+  std::cout << "the area integrated is : " << area << std::endl;
+  return area;
 }
 
 /*
@@ -191,6 +216,14 @@ float integrate_trapezoidal_student(std::vector<float> const &x,
 glm::vec3 spectrum_to_rgb(std::vector<float> const &spectrum) {
   cg_assert(spectrum.size() == cmf::wavelengths.size());
 
-  return glm::vec3(0.f);
+  for (int i = 0; i < spectrum.size(); i++) {
+    // pass
+  }
+
+  // x = int spectrum ( l ) * x ( l ) d l
+
+  double x = integrate_trapezoidal_student(spectrum wavelength
+
+      return glm::vec3(0.4);
 }
 // CG_REVISION 1a959d5c03dc7dc8e3a9c13373bcf7e71e5701bf
