@@ -83,6 +83,7 @@ glm::vec3 evaluate_phong(
     glm::vec3 diffuse(0.f);
     if (data.context.params.diffuse) {
       // TODO: compute diffuse component of phong model
+      float diffuse_component = diffuse * glm::dot(N, L);
     }
 
     glm::vec3 specular(0.f);
@@ -94,7 +95,10 @@ glm::vec3 evaluate_phong(
 
     // TODO: modify this and implement the phong model as specified on the
     // exercise sheet
+    //
     contribution += ambient * light->getPower();
+    contribution += specular * light->getPower();
+    contribution += diffuse * light->getPower();
   }
 
   return contribution;

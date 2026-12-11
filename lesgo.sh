@@ -9,12 +9,16 @@
 # Date : Looking forward to such things
 
 BASE_PATH=~/git/cg_solutions
-cd ${BASE_PATH}/cg_exercise_01/01_colors
-SCENES="<no scenes no reference imgs>"
-#cd ${BASE_PATH}/cg_exercise_02/02_whitted
-#SCENES="box, spheres"
+
+#cd ${BASE_PATH}/cg_exercise_01/01_colors
+#SCENES="<no scenes no reference imgs>"
+
+cd ${BASE_PATH}/cg_exercise_02/02_whitted
+SCENES="box, spheres"
+
 #cd ${BASE_PATH}/cg_exercise_03/03_path_tracing
 #SCENES="box, spheres"
+
 #cd ${BASE_PATH}/cg_exercise_04/04_textures
 #SCENES="box, spheres"
 
